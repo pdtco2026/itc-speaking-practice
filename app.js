@@ -61,6 +61,9 @@ function render() {
   $('#lessonTitle').classList.toggle('hidden',!lesson||savedView);
   $('#playAll').classList.toggle('hidden',savedView||!lesson);
   if(!lesson&&!savedView) {
+    $('#sentenceCount').textContent='0';
+    $('#wordCount').textContent='0';
+    $('#expressionCount').textContent='0';
     $('#lessonTitle').textContent=`Level ${String(currentLevel).padStart(2,'0')} · Lesson ${currentLesson}`;
     $('#sectionEyebrow').textContent=`LEVEL ${String(currentLevel).padStart(2,'0')} · LESSON ${currentLesson}`;
     $('#sectionTitle').textContent=currentView==='speaking'?'말하기 문장':currentView==='words'?'단어':'표현';
