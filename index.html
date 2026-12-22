@@ -8,6 +8,18 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <section id="passwordGate" class="password-gate" aria-labelledby="gateTitle">
+    <form id="passwordForm" class="password-card">
+      <span class="brand-mark">itc</span>
+      <p class="eyebrow">PRIVATE STUDY</p>
+      <h1 id="gateTitle">학습장 잠금 해제</h1>
+      <p>비밀번호를 입력해 주세요.</p>
+      <label for="sitePassword">비밀번호</label>
+      <input id="sitePassword" type="password" inputmode="numeric" autocomplete="current-password" required autofocus>
+      <button class="primary-button" type="submit">열기</button>
+      <p id="passwordError" class="password-error" role="alert"></p>
+    </form>
+  </section>
   <main class="shell">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="ITC 말하기 연습장 홈"><span class="brand-mark">itc</span><span>말하기 연습장</span></a>

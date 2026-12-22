@@ -1,5 +1,22 @@
 const lessonSeeds = {};
 
+const SITE_PASSWORD = '1227';
+const GATE_KEY = 'itc-speaking-practice-unlocked';
+const passwordGate = document.querySelector('#passwordGate');
+if (sessionStorage.getItem(GATE_KEY) === 'yes') passwordGate.classList.add('hidden');
+document.querySelector('#passwordForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const input = document.querySelector('#sitePassword');
+  if (input.value === SITE_PASSWORD) {
+    sessionStorage.setItem(GATE_KEY, 'yes');
+    passwordGate.classList.add('hidden');
+    document.querySelector('#passwordError').textContent = '';
+  } else {
+    document.querySelector('#passwordError').textContent = '비밀번호가 맞지 않습니다.';
+    input.select();
+  }
+});
+
 const STORE_KEY = 'itc-speaking-practice-v1';
 const $ = (selector) => document.querySelector(selector);
 const content = $('#content');
